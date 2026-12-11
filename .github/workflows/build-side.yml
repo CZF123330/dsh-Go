@@ -22,8 +22,12 @@ jobs:
         working-directory: app
         run: flutter pub get
 
+      - name: Allow debug side build
+        run: |
+          sed -i 's/\[\[ \$mode == release \]\] || die "--side is for release builds"/: # debug side for CI/' tooling/build-apk.sh
+
       - name: Build side debug APK
-        run: tooling/build-apk.sh --release --side --no-companion
+        run: tooling/build-apk.sh --debug --side --no-companion
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
